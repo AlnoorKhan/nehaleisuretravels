@@ -2,6 +2,7 @@
 (function () {
   var WA = '918082634044';
   document.documentElement.classList.remove('no-js');
+  if ('scrollRestoration' in history && location.hash) history.scrollRestoration = 'manual';
 
   /* Header + menu */
   var head = document.querySelector('.site-head');
@@ -18,6 +19,30 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.body.classList.remove('menu-open'); });
   }
+
+
+  /* Reliable in-page anchor scrolling (pinned sections + lazy images shift positions) */
+  function samePage(url) {
+    var norm = function (p) { return p.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, ''); };
+    return url.origin === location.origin && norm(url.pathname) === norm(location.pathname);
+  }
+  function goTo(id, smooth) {
+    var el = document.getElementById(id); if (!el) return;
+    var y = function () { return el.getBoundingClientRect().top + window.pageYOffset - 70; };
+    window.scrollTo({ top: y(), behavior: smooth ? 'smooth' : 'auto' });
+    // correct again once layout settles (images loading, pins refreshing)
+    [500, 1100, 1800].forEach(function (t) { setTimeout(function () { if (Math.abs(el.getBoundingClientRect().top - 70) > 40) window.scrollTo({ top: y(), behavior: 'auto' }); }, t); });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]'); if (!a) return;
+    var url = new URL(a.href, location.href); if (!url.hash || !samePage(url)) return;
+    var id = decodeURIComponent(url.hash.slice(1)); if (!document.getElementById(id)) return;
+    e.preventDefault(); document.body.classList.remove('menu-open');
+    history.pushState(null, '', url.hash); goTo(id, true);
+  });
+  window.addEventListener('load', function () {
+    if (location.hash) { var id = decodeURIComponent(location.hash.slice(1)); setTimeout(function () { if (window.ScrollTrigger) ScrollTrigger.refresh(); goTo(id, false); }, 150); }
+  });
 
   /* Enquiry form -> WhatsApp */
   var form = document.getElementById('quoteForm');
