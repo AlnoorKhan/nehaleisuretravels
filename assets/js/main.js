@@ -44,6 +44,14 @@
     if (location.hash) { var id = decodeURIComponent(location.hash.slice(1)); setTimeout(function () { if (window.ScrollTrigger) ScrollTrigger.refresh(); goTo(id, false); }, 150); }
   });
 
+  /* Travel date picker: themed calendar, no past dates */
+  var dateEl = document.querySelector('.datepick');
+  if (dateEl) {
+    if (window.flatpickr) {
+      flatpickr(dateEl, { minDate: 'today', dateFormat: 'd M Y', disableMobile: true, monthSelectorType: 'static', position: 'auto left' });
+    } else { dateEl.type = 'date'; dateEl.min = new Date().toISOString().slice(0, 10); }
+  }
+
   /* Enquiry form -> WhatsApp */
   var form = document.getElementById('quoteForm');
   if (form) {
