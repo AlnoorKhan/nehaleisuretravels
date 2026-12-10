@@ -411,3 +411,17 @@ span.flatpickr-weekday{color:var(--muted);font-weight:700;font-size:.78rem}
 .flatpickr-day.prevMonthDay,.flatpickr-day.nextMonthDay{color:#b8bfcc}
 .dayContainer,.flatpickr-days{width:316px;min-width:316px;max-width:316px}
 @media (max-width:620px){.story .l-near{height:auto!important;width:190%!important;left:-90%!important}}
+@media (max-width:620px){
+  .sky-scene .copy{bottom:auto;top:52%;padding:0 5vw}
+  .sky-scene .statement{font-size:clamp(1.7rem,8vw,2.4rem)}
+  .sky-scene .plane{width:115vw}
+  .clouds-up{height:110vh!important}
+}
+
+/* Real logo image */
+.logo-img{height:54px;width:auto;display:block}
+.logo .w{display:none}
+.site-head.on-dark:not(.scrolled) .logo .c{display:none}
+.site-head.on-dark:not(.scrolled) .logo .w{display:block}
+.f-logo-img{height:78px;width:auto;margin-bottom:6px}
+@media (max-width:620px){.logo-img{height:42px}}

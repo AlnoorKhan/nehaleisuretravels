@@ -88,6 +88,7 @@
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true }); // stop jumps when the phone's address bar hides/shows
 
   /* Split big headings into words for a staggered rise */
   document.querySelectorAll('[data-split]').forEach(function (el) {
