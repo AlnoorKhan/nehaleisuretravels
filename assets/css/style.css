@@ -410,3 +410,4 @@ span.flatpickr-weekday{color:var(--muted);font-weight:700;font-size:.78rem}
 .flatpickr-day.flatpickr-disabled,.flatpickr-day.flatpickr-disabled:hover{color:#c9ced8;background:none;border-color:transparent}
 .flatpickr-day.prevMonthDay,.flatpickr-day.nextMonthDay{color:#b8bfcc}
 .dayContainer,.flatpickr-days{width:316px;min-width:316px;max-width:316px}
+@media (max-width:620px){.story .l-near{height:auto!important;width:190%!important;left:-90%!important}}
