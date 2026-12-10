@@ -129,7 +129,9 @@
       if (i > 0) tl.fromTo(ln, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.12 }, i * 0.3);
       if (i < lines.length - 1) tl.to(ln, { opacity: 0, y: -80, duration: 0.1 }, i * 0.3 + 0.2);
     });
-    tl.fromTo('.story .clouds-up', { yPercent: 100 }, { yPercent: 0, ease: 'power1.in', duration: 0.35 }, lines.length * 0.3 - 0.05);
+    var cloudAt = lines.length * 0.3 - 0.05;
+    tl.to(lines[lines.length - 1], { opacity: 0, y: -60, duration: 0.15 }, cloudAt + 0.1)
+      .fromTo('.story .clouds-up', { yPercent: 100 }, { yPercent: 0, ease: 'power1.out', duration: 0.35 }, cloudAt);
 
     // plane flies across the sky with scroll
     var sky = document.querySelector('.sky-scene');
